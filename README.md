@@ -92,33 +92,34 @@ run `npm start` in the `frontend` directory and run `poetry run python3 rubik/se
 
 ## Benchmarks
 
-On my 14" M2 Pro MacBook Pro, the solver performs surprisingly well, taking about 0.28 seconds and
+On my 14" M2 Pro MacBook Pro, the solver performs surprisingly well, taking about 0.22 seconds and
 23 moves to solve a well-scrambled cube. Running the project in PyPy is a simple optimization 
-that significantly speeds up the solver, bringing the runtime down to about 0.03 seconds. However, 
-an implementation in a low-level language like C is another order of magnitude more performant, 
-taking about 0.007 seconds to solve, which is basically instant. Below is a more detailed breakdown 
-of the performance, ran 100 times each with cubes scrambled 10, 25, and 40 times.
+that significantly speeds up the solver, bringing the runtime down to about 0.03 seconds. An 
+implementation in a low-level language like C is an order of magnitude faster than plain Python, 
+taking under 0.01 seconds to solve, which is basically instant, and it finds solutions that are 
+about 2 moves shorter. Below is a more detailed breakdown of the performance, ran 100 times each 
+with cubes scrambled 10, 25, and 40 times.
 
 ### Python
 
 | Shuffles | Time    | Min Time | Max Time | Moves | Min Moves | Max Moves |
 | -------- | ------- | -------- | -------- | ----- | --------- | --------- |
-| 10       | 0.02692 | 8e-05    | 0.46676  | 12.74 | 4         | 24        |
-| 25       | 0.23317 | 0.00052  | 2.74676  | 22.95 | 11        | 26        |
-| 40       | 0.27608 | 0.00415  | 1.10133  | 23.3  | 19        | 25        |
+| 10       | 0.05495 | 0.00014  | 1.56801  | 13.76 | 5         | 25        |
+| 25       | 0.18753 | 0.00048  | 1.17414  | 22.52 | 11        | 25        |
+| 40       | 0.2177  | 0.0035   | 1.53391  | 23.21 | 20        | 25        |
 
 ### PyPy
 
 | Shuffles | Time    | Min Time | Max Time | Moves | Min Moves | Max Moves |
 | -------- | ------- | -------- | -------- | ----- | --------- | --------- |
-| 10       | 0.0056  | 0.00022  | 0.17648  | 13.62 | 3         | 25        |
-| 25       | 0.02788 | 0.00047  | 0.28021  | 22.86 | 8         | 26        |
-| 40       | 0.03008 | 0.00159  | 0.25512  | 23.19 | 20        | 25        |
+| 10       | 0.00856 | 0.00039  | 0.15762  | 13.76 | 5         | 25        |
+| 25       | 0.0243  | 0.0008   | 0.14059  | 22.52 | 11        | 25        |
+| 40       | 0.02869 | 0.00181  | 0.23097  | 23.21 | 20        | 25        |
 
 ### [Implementation in C](https://github.com/muodov/kociemba)
 
 | Shuffles | Time    | Min Time | Max Time | Moves | Min Moves | Max Moves |
 | -------- | ------- | -------- | -------- | ----- | --------- | --------- |
-| 10       | 0.00023 | 6e-05    | 0.00568  | 11.11 | 4         | 19        |
-| 25       | 0.00588 | 0.00025  | 0.03474  | 20.52 | 17        | 22        |
-| 40       | 0.00707 | 0.00023  | 0.04331  | 20.68 | 18        | 22        |
+| 10       | 0.00086 | 0.00023  | 0.01062  | 10.48 | 3         | 18        |
+| 25       | 0.00838 | 0.00036  | 0.04257  | 20.23 | 8         | 22        |
+| 40       | 0.00999 | 0.00068  | 0.04802  | 20.78 | 18        | 22        |
