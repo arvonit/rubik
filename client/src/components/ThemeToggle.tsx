@@ -26,13 +26,21 @@ function ThemeToggle() {
     return <div className="size-10" />;
   }
 
+  function switchTheme() {
+    // Turn on the color fade in globals.css just for this switch, then turn it off again
+    const html = document.documentElement;
+    html.classList.add('theme-transition');
+    setTheme(NEXT_THEME[theme]);
+    setTimeout(() => html.classList.remove('theme-transition'), 250);
+  }
+
   return (
     <button
       type="button"
       aria-label={`Theme: ${theme}. Switch to ${NEXT_THEME[theme]}`}
       title={`Theme: ${theme}`}
       className="flex size-10 cursor-pointer items-center justify-center rounded-md text-muted transition hover:bg-line hover:text-fg"
-      onClick={() => setTheme(NEXT_THEME[theme])}
+      onClick={switchTheme}
     >
       <svg
         className="size-5"

@@ -34,12 +34,11 @@ body {
   @apply bg-surface text-fg antialiased;
 }
 
-/* Fade colors when switching between light and dark mode. In the base layer so elements with
-   their own transition classes (buttons, the help chevron) keep theirs. */
+/* Fade between light mode and dark mode when the theme toggle is pressed */
 @layer base {
   @media (prefers-reduced-motion: no-preference) {
-    body,
-    body * {
+    .theme-transition body,
+    .theme-transition body * {
       transition-property: color, background-color, border-color, fill, stroke;
       transition-duration: 200ms;
       transition-timing-function: ease;
