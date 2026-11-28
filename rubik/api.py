@@ -1,4 +1,3 @@
-import uvicorn
 from fastapi import FastAPI
 from fastapi.params import Query
 from fastapi.middleware.cors import CORSMiddleware
@@ -56,7 +55,3 @@ async def solve(cube_str: str = Query(..., alias="cube", min_length=54, max_leng
         "moves": solver.moves,
         "timeToSolve": solver.time_to_solve,
     }
-
-
-if __name__ == "__main__":
-    uvicorn.run("index:app", host="localhost", port=8000, reload=True)
