@@ -5,7 +5,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from rubik.cubes import Cube
 from rubik.solvers import KociembaSolver
 
-
 app = FastAPI(docs_url="/api/docs", openapi_url="/api/openapi.json")
 # origins = [
 #     "http://localhost:3000",
@@ -36,6 +35,17 @@ async def solve(cube_str: str = Query(..., alias="cube", min_length=54, max_leng
     try:
         solver = KociembaSolver(cube)
         solver.solve()
+
+        # Log cube solving
+        if not solver.moves:
+            print("The cube is already solved.")
+        else:
+            print(
+                f"The solution requires {len(solver.moves)} moves and took "
+                + f"{solver.time_to_solve} seconds."
+            )
+            print(" ".join(solver.moves))
+
     except KeyError as e:  # Merge this logic into error handling for solver
         return {"error": "Piece for a color is missing."}
     except Exception as e:
