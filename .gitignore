@@ -41,3 +41,6 @@ next-env.d.ts
 # python
 .venv/
 __pycache__/
+
+# Claude
+.claude/launch.json
