@@ -1,1 +1,20 @@
 @import 'tailwindcss';
+
+/* Page colors. Components use them as bg-surface, text-fg, text-muted, and border-line */
+:root {
+  --surface: #ffffff;
+  --fg: #1a202c;
+  --muted: #718096;
+  --line: #e2e8f0;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+}
+
+body {
+  @apply bg-surface text-fg antialiased;
+}
