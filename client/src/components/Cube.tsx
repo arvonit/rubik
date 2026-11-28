@@ -67,7 +67,8 @@ function Cube({ cube, setCube, selectedColor, setSelectedColor }: Props) {
 
   function createFaceFromIndex(index: number) {
     return (
-      <div /* SimpleGrid */ className="grid grid-cols-3">
+      // SimpleGrid
+      <div className="grid grid-cols-3">
         {createPieceFromIndex(index)}
         {createPieceFromIndex(index + 1)}
         {createPieceFromIndex(index + 2)}
@@ -82,9 +83,11 @@ function Cube({ cube, setCube, selectedColor, setSelectedColor }: Props) {
   }
 
   return (
-    <div /* VStack */ className="flex flex-col items-center gap-4">
+    // VStack
+    <div className="flex flex-col items-center gap-4">
+      {/* VStack + HStack */}
       {/* Cube map: the top and bottom faces sit above and below the second face in the row */}
-      <div /* VStack + HStack */ className="grid grid-cols-4">
+      <div className="grid grid-cols-4">
         <div className="col-start-2">{createFaceFromIndex(0)}</div>
         <div className="col-start-1">{createFaceFromIndex(9)}</div>
         {createFaceFromIndex(18)}
@@ -93,8 +96,9 @@ function Cube({ cube, setCube, selectedColor, setSelectedColor }: Props) {
         <div className="col-start-2">{createFaceFromIndex(45)}</div>
       </div>
 
+      {/* Box */}
       {/* Color chooser */}
-      <div /* Box */ className="flex gap-2 p-4">
+      <div className="flex gap-2 p-4">
         <Button
           aria-label="White"
           selected={selectedColor === 'W'}

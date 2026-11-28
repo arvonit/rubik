@@ -9,13 +9,13 @@ interface Props {
 function Options({ setCube, onSolve, isLoading }: Props) {
   return (
     <>
+      {/* Input */}
       <input
-        /* Input */
         placeholder="54-Character Cube String"
         aria-label="Cube string"
         className={
           'h-10 w-full max-w-xl rounded-md border border-line bg-surface px-4 font-mono text-sm ' +
-          'placeholder:font-sans placeholder:text-muted focus:border-blue-500 focus:outline-none ' +
+          'placeholder:text-muted focus:border-blue-500 focus:outline-none ' +
           'focus:ring-1 focus:ring-blue-500'
         }
         onChange={event => setCube(event.target.value)}

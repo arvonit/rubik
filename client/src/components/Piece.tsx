@@ -6,8 +6,8 @@ interface Props {
 
 function Piece({ color, updateColor, cubeColorIndex }: Props) {
   return (
+    // Box
     <button
-      /* Box */
       type="button"
       aria-label={`Sticker ${cubeColorIndex + 1}`}
       className={

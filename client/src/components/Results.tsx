@@ -6,7 +6,8 @@ interface Props {
 
 function Results({ originalCube, moves, timeToSolve }: Props) {
   if (moves.length === 0 && originalCube !== '') {
-    return <p /* Text */>The cube is already solved!</p>;
+    // Text
+    return <p>The cube is already solved!</p>;
   } else if (timeToSolve === 0) {
     return <></>;
   }
@@ -21,14 +22,18 @@ function Results({ originalCube, moves, timeToSolve }: Props) {
   }
 
   return (
-    <div /* VStack */ className="flex max-w-xl flex-col items-center gap-2 text-center">
-      <p /* Text */>
+    // VStack
+    <div className="flex max-w-xl flex-col items-center gap-2 text-center">
+      {/* Text */}
+      <p>
         Original Cube: <span className="font-mono text-sm break-all">{originalCube}</span>
       </p>
-      <p /* Text */>
+      {/* Text */}
+      <p>
         The solution requires {moves.length} moves and took {timeToSolve} seconds.
       </p>
-      <p /* Text */>
+      {/* Text */}
+      <p>
         Moves: <span className="font-mono">{movesString}</span>
       </p>
     </div>

@@ -17,7 +17,8 @@ const jsonLd = {
 
 export default function Home() {
   return (
-    <main /* Container */ className="mx-auto flex max-w-5xl flex-col items-center gap-6 px-4 py-10">
+    // Container
+    <main className="mx-auto flex max-w-5xl flex-col items-center gap-6 px-4 py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}

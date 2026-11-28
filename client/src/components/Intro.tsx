@@ -1,10 +1,8 @@
 // Rendered on the server so search engines can read it without running JavaScript
 function Intro() {
   return (
-    <section
-      /* VStack */
-      className="flex w-full max-w-2xl flex-col gap-4 border-t border-line pt-8 leading-relaxed"
-    >
+    // VStack
+    <section className="flex w-full max-w-2xl flex-col gap-4 border-t border-line pt-8 leading-relaxed">
       <h2 className="text-2xl font-semibold">Solve any Rubik&apos;s Cube online</h2>
       <p>
         This free Rubik&apos;s Cube solver finds a solution for any scrambled 3×3 cube in about 20

@@ -82,10 +82,11 @@ export default function Solver() {
   }
 
   return (
-    <div /* VStack */ className="flex w-full flex-col items-center gap-4">
+    // VStack
+    <div className="flex w-full flex-col items-center gap-4">
       {showAlert && (
+        // Alert
         <div
-          /* Alert */
           role="alert"
           className={
             'flex w-full max-w-xl items-center gap-3 rounded-md bg-red-100 px-4 py-3 ' +
