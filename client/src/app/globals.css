@@ -1,11 +1,22 @@
 @import 'tailwindcss';
 
+/* dark: classes apply when next-themes puts .dark on <html>, instead of following the OS directly */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Page colors. Components use them as bg-surface, text-fg, text-muted, and border-line */
 :root {
   --surface: #ffffff;
   --fg: #1a202c;
   --muted: #718096;
   --line: #e2e8f0;
+}
+
+.dark {
+  --surface: #111827;
+  --fg: #f3f4f6;
+  --muted: #9ca3af;
+  --line: #374151;
+  color-scheme: dark;
 }
 
 @theme inline {
