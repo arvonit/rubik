@@ -1,5 +1,5 @@
+import Footer from '@/components/Footer';
 import Header from '@/components/Header';
-import Intro from '@/components/Intro';
 import Solver from '@/components/Solver';
 
 // Structured data that tells search engines this page is a free web app
@@ -9,10 +9,17 @@ const jsonLd = {
   name: "Rubik's Cube Solver",
   url: 'https://rubik.arvind.me',
   description:
-    "Free online Rubik's Cube solver. Enter your cube's colors and get the moves to solve it.",
+    "Online Rubik's Cube solver. Enter your cube's colors and get the moves to solve it.",
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Any',
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: {
+    '@type': 'Person',
+    name: 'Arvind Kasiliya',
+    url: 'https://arvind.me',
+    sameAs: ['https://github.com/arvonit']
+  },
+  sameAs: 'https://github.com/arvonit/rubik'
 };
 
 export default function Home() {
@@ -25,7 +32,7 @@ export default function Home() {
       />
       <Header />
       <Solver />
-      <Intro />
+      <Footer />
     </main>
   );
 }

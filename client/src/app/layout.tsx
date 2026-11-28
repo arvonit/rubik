@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import ThemeProvider from '@/components/ThemeProvider';
 import './globals.css';
 
-const title = "Rubik's Cube Solver – Solve Any Cube Online";
+const title = "Rubik's Cube Solver";
 const description =
-  "Free online Rubik's Cube solver. Paint your cube's colors or paste a cube string, and get " +
-  'the moves to solve it in seconds.';
+  "Online Rubik's Cube solver. Paint your cube's colors or paste a cube string and get the " +
+  'moves to solve it in seconds.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://rubik.arvind.me'),

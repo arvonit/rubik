@@ -7,36 +7,37 @@ interface Props {
 function Results({ originalCube, moves, timeToSolve }: Props) {
   if (moves.length === 0 && originalCube !== '') {
     // Text
-    return <p>The cube is already solved!</p>;
+    return <p className="text-muted">The cube is already solved!</p>;
   } else if (timeToSolve === 0) {
     return <></>;
   }
 
-  let movesString = '';
-  for (let i = 0; i < moves.length; i++) {
-    if (i === moves.length - 1) {
-      movesString += moves[i];
-    } else {
-      movesString += `${moves[i]}, `;
-    }
-  }
-
   return (
-    // VStack
-    <div className="flex max-w-xl flex-col items-center gap-2 text-center">
+    // Card
+    <section className="flex w-full max-w-xl flex-col gap-4 rounded-lg border border-line p-4">
+      {/* HStack */}
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 className="font-semibold">Solution</h2>
+        <p className="text-sm text-muted">
+          {moves.length} moves · {timeToSolve.toFixed(2)}s
+        </p>
+      </div>
+
+      {/* Wrap */}
+      <ol className="flex flex-wrap gap-1.5">
+        {moves.map((move, i) => (
+          <li
+            key={i}
+            className="min-w-9 rounded-md bg-black/5 px-2 py-1 text-center font-mono text-sm dark:bg-white/10"
+          >
+            {move}
+          </li>
+        ))}
+      </ol>
+
       {/* Text */}
-      <p>
-        Original Cube: <span className="font-mono text-sm break-all">{originalCube}</span>
-      </p>
-      {/* Text */}
-      <p>
-        The solution requires {moves.length} moves and took {timeToSolve} seconds.
-      </p>
-      {/* Text */}
-      <p>
-        Moves: <span className="font-mono">{movesString}</span>
-      </p>
-    </div>
+      <p className="font-mono text-xs break-all text-muted">Scramble: {originalCube}</p>
+    </section>
   );
 }
 

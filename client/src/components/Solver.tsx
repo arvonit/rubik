@@ -18,6 +18,18 @@ export default function Solver() {
   const [originalCube, setOriginalCube] = useState('');
   const [moves, setMoves] = useState([]);
   const [timeToSolve, setTimeToSolve] = useState(0);
+  // Changing this remounts Options, which clears the cube string input
+  const [resetCount, setResetCount] = useState(0);
+
+  function onReset() {
+    setCube(DEFAULT_CUBE);
+    setSelectedColor('');
+    toggleAlert(false);
+    setOriginalCube('');
+    setMoves([]);
+    setTimeToSolve(0);
+    setResetCount(resetCount + 1);
+  }
 
   function onSolve() {
     if (showAlert) {
@@ -117,7 +129,13 @@ export default function Solver() {
         <Results originalCube={originalCube} moves={moves} timeToSolve={timeToSolve} />
       )}
 
-      <Options setCube={validateCube} onSolve={onSolve} isLoading={isLoading} />
+      <Options
+        key={resetCount}
+        setCube={validateCube}
+        onSolve={onSolve}
+        onReset={onReset}
+        isLoading={isLoading}
+      />
     </div>
   );
 }
