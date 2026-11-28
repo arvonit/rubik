@@ -1,3 +1,4 @@
+import random
 from prettytable import PrettyTable
 from rubik.cubes import Cube
 from rubik.solvers import KociembaSolver, Solver, KociembaFastSolver
@@ -7,7 +8,10 @@ def benchmark(
     trials: int = 100,
     shuffles_num: int = 10,
     solver_cls: type[Solver] = KociembaSolver,
+    seed: int = 2021,
 ) -> list[int | float]:
+    # Use seeding to give every solver the same scrambles, so runs are easily comparable
+    random.seed(seed)
     times: list[float] = []
     moves: list[int] = []
 
