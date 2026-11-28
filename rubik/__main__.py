@@ -47,6 +47,15 @@ def main():
         print(f"rubik: error: {e}")
         return
 
+    if not solver.moves:
+        print("The cube is already solved.")
+    else:
+        print(
+            f"The solution requires {len(solver.moves)} moves and took "
+            + f"{solver.time_to_solve} seconds."
+        )
+        print(" ".join(solver.moves))
+
     # After solver
     print()
     print_cube(cube)

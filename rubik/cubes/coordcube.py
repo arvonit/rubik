@@ -3,7 +3,6 @@ from .cubiecube import CubieCube
 from .tables import Tables
 
 
-# TODO: Move functionality from CubieCube to CoordCube since that makes more sense
 class CoordCube:
     def __init__(
         self,

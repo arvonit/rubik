@@ -17,7 +17,6 @@ class KociembaFastSolver(Solver):
 
     def solve(self):
         if self.cube.is_solved():
-            print("The cube is already solved.")
             return
 
         start = time.time()
