@@ -1,0 +1,16 @@
+{
+  "services": {
+    "backend": {
+      "root": ".",
+      "entrypoint": "rubik.api:app",
+      "functions": {
+        "rubik/api.py": { "excludeFiles": "{client/**,tests/**,**/node_modules/**}" }
+      }
+    },
+    "frontend": { "root": "client/", "framework": "nextjs" }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "backend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
+}

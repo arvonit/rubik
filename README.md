@@ -10,12 +10,15 @@ The backend is written in Python and does most of the heavy lifting as my data s
 class was taught in Python and the interface was originally a CLI. The frontend is built with
 NextJS.
 
-This project uses `poetry` to manage dependencies for the backend and `npm` for the frontend, so 
-you must have both installed. To download the python dependencies, run `poetry install`. 
-You can than forward any shell command to `poetry` using `poetry run`. For instance, to run an 
-interactive session of python, use `poetry run python3`. `poetry` also includes a shell to avoid 
-the `poetry run` prefix to shell commands. You can launch this with `poetry shell`. Similarly, to
-download the node dependencies, run `npm install`.
+The Python package lives in `rubik/` and the FastAPI app that serves the website is
+`rubik/api.py`. The Next.js frontend lives in `client/`. Both deploy as one Vercel project using
+[Services](https://vercel.com/docs/services), configured in `vercel.json`.
+
+This project uses `uv` to manage dependencies for the backend and `npm` for the frontend, so you
+must have both installed. To download the Python dependencies, run `uv sync`. You can then run any
+command inside the project environment with `uv run`. For instance, to run an interactive session
+of Python, use `uv run python`. To download the node dependencies, run `npm install` in the
+`client` directory.
 
 ## Usage
 
@@ -47,7 +50,7 @@ If the 54-character cube string is not given, the program will automatically gen
 a randomly scrambled cube and solve that one for you. An example is shown below.
 
 ```
-$ python3 rubik WRWGYBWRORYRYBGOWRBWYRRBYGRGOOYGWBOBGBGGORWWBGOYBWYYOO
+$ uv run rubik WRWGYBWRORYRYBGOWRBWYRRBYGRGOOYGWBOBGBGGORWWBGOYBWYYOO
 
     WRW
     GYB
@@ -86,9 +89,10 @@ FastAPI. The frontend makes an HTTP GET request when the solve button is pressed
 54-character string representation of the cube as a parameter. The backend returns a JSON 
 containing the solved cube string, a list of moves, and the time it took to solve.
 
-To use the website, click [here](https://rubik.arvind.me). If you want to run it locally, 
-run `npm start` in the `frontend` directory and run `poetry run python3 rubik/server.py` in the 
-`backend` directory.
+To use the website, click [here](https://rubik.arvind.me). If you want to run it locally,
+start the API with `uv run uvicorn rubik.api:app --reload` and the frontend with `npm run dev` in
+the `client` directory. In development, the frontend proxies `/api` requests to the API on port
+8000.
 
 ## Benchmarks
 
