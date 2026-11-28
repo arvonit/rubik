@@ -24,7 +24,6 @@ THE SOFTWARE.
 
 import json
 import os
-import requests
 
 from .cubiecube import MOVE_CUBE, CubieCube
 from os import path

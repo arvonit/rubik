@@ -1,26 +1,30 @@
-[tool.poetry]
+[project]
 name = "rubik"
 version = "0.2.0"
-description = ""
-authors = ["Arvind Kasiliya <arvind@kasiliya.com>"]
+description = "A 3x3 Rubik's Cube solver"
+readme = "README.md"
+authors = [{ name = "Arvind Kasiliya", email = "arvind@kasiliya.com" }]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.108.0",
+    "kociemba>=1.2.1",
+    "numpy>=1.26.2",
+    "string-color>=1.2.3",
+]
 
-[tool.poetry.dependencies]
-python = "^3.10"
-numpy = "^1.26.2"
-string-color = "^1.2.3"
-fastapi = "^0.108.0"
-uvicorn = "^0.25.0"
-prettytable = "^3.9.0"
-kociemba = "^1.2.1"
-requests = "^2.31.0"
+[project.scripts]
+rubik = "rubik.__main__:main"
 
-[tool.poetry.group.dev.dependencies]
-black = "^23.12.1"
-pipreqs = "^0.4.13"
-
-[tool.poetry.scripts]
-rubik = 'rubik.__main__:main'
+[dependency-groups]
+dev = [
+    "black>=23.12.1",
+    "prettytable>=3.9.0",
+    "uvicorn>=0.25.0",
+]
 
 [build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.10,<0.11"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""

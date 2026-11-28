@@ -37,3 +37,7 @@ next-env.d.ts
 
 # scratch
 /tmp/
+
+# python
+.venv/
+__pycache__/
