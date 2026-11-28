@@ -6,27 +6,26 @@ export const contentType = 'image/png';
 
 // Hex versions of the sticker colors in Cube.tsx
 const COLORS = {
-  W: '#f3f4f6',
-  B: '#60a5fa',
-  R: '#ef4444',
-  O: '#fdba74',
-  G: '#4ade80',
-  Y: '#fde047'
+  W: '#edf2f7',
+  B: '#4299e1',
+  R: '#e53e3e',
+  O: '#f6ad55',
+  G: '#48bb78',
+  Y: '#f6e05e'
 };
 
-const STICKER = 40;
+const STICKER = 44;
 
 function Face({ color }: { color: string }) {
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', width: STICKER * 3 + 12, padding: 2 }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', width: STICKER * 3 }}>
       {Array.from({ length: 9 }, (_, i) => (
         <div
           key={i}
           style={{
             width: STICKER,
             height: STICKER,
-            margin: 1,
-            borderRadius: 6,
+            border: '2px solid rgba(0, 0, 0, 0.1)',
             backgroundColor: color
           }}
         />
@@ -37,7 +36,7 @@ function Face({ color }: { color: string }) {
 
 // An empty slot in the cube net, the same size as a face
 function Gap() {
-  return <div style={{ width: STICKER * 3 + 12, height: STICKER * 3 + 12 }} />;
+  return <div style={{ width: STICKER * 3, height: STICKER * 3 }} />;
 }
 
 export default function Image() {
@@ -50,15 +49,15 @@ export default function Image() {
         alignItems: 'center',
         justifyContent: 'space-between',
         padding: '0 80px',
-        backgroundColor: '#111827',
-        color: '#f3f4f6'
+        backgroundColor: '#1a202c',
+        color: 'rgba(255, 255, 255, 0.92)'
       }}
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 440 }}>
         <div style={{ fontSize: 72, fontWeight: 700, lineHeight: 1.1 }}>
           Rubik&apos;s Cube Solver
         </div>
-        <div style={{ fontSize: 32, color: '#9ca3af' }}>
+        <div style={{ fontSize: 32, color: '#a0aec0' }}>
           Enter your cube&apos;s colors and get the moves to solve it.
         </div>
       </div>

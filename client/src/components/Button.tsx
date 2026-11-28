@@ -7,7 +7,7 @@ const COLOR_CLASSES: Record<ButtonColor, string> = {
   white: 'bg-gray-100 text-gray-900 hover:bg-gray-200',
   blue: 'bg-blue-500 text-white hover:bg-blue-600',
   red: 'bg-red-500 text-white hover:bg-red-600',
-  orange: 'bg-orange-400 text-white hover:bg-orange-500',
+  orange: 'bg-orange-500 text-white hover:bg-orange-600',
   green: 'bg-green-500 text-white hover:bg-green-600',
   yellow: 'bg-yellow-300 text-gray-900 hover:bg-yellow-400'
 };

@@ -11,12 +11,82 @@
   --line: #e2e8f0;
 }
 
+/* Chakra UI's dark mode: gray.800 background with whiteAlpha text and borders */
 .dark {
-  --surface: #111827;
-  --fg: #f3f4f6;
-  --muted: #9ca3af;
-  --line: #374151;
+  --surface: #1a202c;
+  --fg: rgba(255, 255, 255, 0.92);
+  --muted: #a0aec0;
+  --line: rgba(255, 255, 255, 0.16);
   color-scheme: dark;
+}
+
+/* Chakra UI v2's palette in place of Tailwind's, so classes like bg-blue-400 match the old look */
+@theme {
+  --color-gray-50: #f7fafc;
+  --color-gray-100: #edf2f7;
+  --color-gray-200: #e2e8f0;
+  --color-gray-300: #cbd5e0;
+  --color-gray-400: #a0aec0;
+  --color-gray-500: #718096;
+  --color-gray-600: #4a5568;
+  --color-gray-700: #2d3748;
+  --color-gray-800: #1a202c;
+  --color-gray-900: #171923;
+
+  --color-red-50: #fff5f5;
+  --color-red-100: #fed7d7;
+  --color-red-200: #feb2b2;
+  --color-red-300: #fc8181;
+  --color-red-400: #f56565;
+  --color-red-500: #e53e3e;
+  --color-red-600: #c53030;
+  --color-red-700: #9b2c2c;
+  --color-red-800: #822727;
+  --color-red-900: #63171b;
+
+  --color-orange-50: #fffaf0;
+  --color-orange-100: #feebc8;
+  --color-orange-200: #fbd38d;
+  --color-orange-300: #f6ad55;
+  --color-orange-400: #ed8936;
+  --color-orange-500: #dd6b20;
+  --color-orange-600: #c05621;
+  --color-orange-700: #9c4221;
+  --color-orange-800: #7b341e;
+  --color-orange-900: #652b19;
+
+  --color-yellow-50: #fffff0;
+  --color-yellow-100: #fefcbf;
+  --color-yellow-200: #faf089;
+  --color-yellow-300: #f6e05e;
+  --color-yellow-400: #ecc94b;
+  --color-yellow-500: #d69e2e;
+  --color-yellow-600: #b7791f;
+  --color-yellow-700: #975a16;
+  --color-yellow-800: #744210;
+  --color-yellow-900: #5f370e;
+
+  --color-green-50: #f0fff4;
+  --color-green-100: #c6f6d5;
+  --color-green-200: #9ae6b4;
+  --color-green-300: #68d391;
+  --color-green-400: #48bb78;
+  --color-green-500: #38a169;
+  --color-green-600: #2f855a;
+  --color-green-700: #276749;
+  --color-green-800: #22543d;
+  --color-green-900: #1c4532;
+
+  --color-blue-50: #ebf8ff;
+  --color-blue-100: #bee3f8;
+  --color-blue-200: #90cdf4;
+  --color-blue-300: #63b3ed;
+  --color-blue-400: #4299e1;
+  --color-blue-500: #3182ce;
+  --color-blue-600: #2b6cb0;
+  --color-blue-700: #2c5282;
+  --color-blue-800: #2a4365;
+  --color-blue-900: #1a365d;
 }
 
 @theme inline {

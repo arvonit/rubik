@@ -11,8 +11,8 @@ function Piece({ color, updateColor, cubeColorIndex }: Props) {
       type="button"
       aria-label={`Sticker ${cubeColorIndex + 1}`}
       className={
-        'size-6 cursor-pointer rounded border-2 border-black/10 transition hover:brightness-95 ' +
-        `sm:size-11 dark:border-white/15 ${color}`
+        'size-7 cursor-pointer border-2 border-black/10 transition hover:brightness-95 sm:size-12 ' +
+        `dark:border-black/25 ${color}`
       }
       onClick={() => updateColor(cubeColorIndex)}
     />

@@ -67,7 +67,7 @@ function Cube({ cube, setCube, selectedColor, setSelectedColor }: Props) {
 
   function createFaceFromIndex(index: number) {
     return (
-      <div /* SimpleGrid */ className="grid grid-cols-3 gap-0.5 p-0.5">
+      <div /* SimpleGrid */ className="grid grid-cols-3">
         {createPieceFromIndex(index)}
         {createPieceFromIndex(index + 1)}
         {createPieceFromIndex(index + 2)}
