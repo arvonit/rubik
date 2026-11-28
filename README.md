@@ -8,7 +8,7 @@ class.
 This project is primarily a web app, so it is divided into both client and server modules. 
 The backend is written in Python and does most of the heavy lifting as my data structures 
 class was taught in Python and the interface was originally a CLI. The frontend is built with
-NextJS.
+Next.js and Tailwind CSS, and supports light and dark mode.
 
 The Python package lives in `rubik/` and the FastAPI app that serves the website is
 `rubik/api.py`. The Next.js frontend lives in `client/`. Both deploy as one Vercel project using
@@ -84,7 +84,7 @@ The website allows you to color a map of a Rubik's Cube in its unsolved state. O
 filling it in, you can press the Solve button and the website will show you the cube in its solved 
 state, along with the moves to solve it.
 
-The website is made up of a frontend written using React and a very simple backend written using 
+The website is made up of a frontend written using Next.js and a very simple backend written using 
 FastAPI. The frontend makes an HTTP GET request when the solve button is pressed, passing a 
 54-character string representation of the cube as a parameter. The backend returns a JSON 
 containing the solved cube string, a list of moves, and the time it took to solve.
@@ -92,7 +92,8 @@ containing the solved cube string, a list of moves, and the time it took to solv
 To use the website, click [here](https://rubik.arvind.me). If you want to run it locally,
 start the API with `uv run uvicorn rubik.api:app --reload` and the frontend with `npm run dev` in
 the `client` directory. In development, the frontend proxies `/api` requests to the API on port
-8000.
+8000. In `client`, run `npm run lint` to lint the frontend and `npm run format` to format it with
+Prettier.
 
 ## Benchmarks
 
